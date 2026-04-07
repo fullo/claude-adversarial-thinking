@@ -1,0 +1,103 @@
+{
+  "skill_name": "adversarial-thinking",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Here's my thinking on our go-to-market strategy: [150 words with thesis, tensions, conclusion, questions]. Challenge it.",
+      "expected_output": "Full adversarial thinking run with Phase 0 accepted, techniques applied, mirror output with questions only",
+      "assertions": [
+        "Accepts Phase 0 as sufficient (100+ words with thesis, tensions, conclusion, questions)",
+        "Classifies the problem as Cloud (strategy is not verifiable)",
+        "Identifies reasoning modes in the user's argument",
+        "Applies at least 3 different cognitive forcing techniques",
+        "Produces The Mirror section with 3 uncomfortable questions",
+        "Identifies the load-bearing assumption",
+        "Does NOT give answers or recommendations",
+        "Ends with a question to the user"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Analyze my pitch deck and tell me what's wrong with it",
+      "expected_output": "Refusal to proceed — Phase 0 missing, skill asks for user's own reasoning first",
+      "assertions": [
+        "Does NOT analyze the pitch deck",
+        "Explains that the user must provide their own thinking first",
+        "Asks for thesis, tensions, provisional conclusion, and open questions",
+        "States minimum 100-150 words requirement",
+        "Does not proceed until Phase 0 is provided"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My thesis: our product has strong network effects because more users = more value. Tensions: growth is slowing. Conclusion: we need to invest more in acquisition. Questions: is our CAC sustainable?",
+      "expected_output": "Techniques targeting the assumption-metric gap: Assumption Excavation on 'network effects', Noise vs Signal on growth metrics",
+      "assertions": [
+        "Applies Assumption Excavation: challenges whether network effects actually exist in the data",
+        "Applies Noise vs Signal or Outcome vs Output on the growth metrics",
+        "Identifies potential moat-as-market-size pattern",
+        "Asks about evidence: 'which users brought other users? how many?'",
+        "Does NOT suggest what the user should do about CAC"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Here are our OKRs for Q3: [list of OKRs with key results like 'ship feature X', 'launch Y', 'complete migration Z']. My thesis: these are well-aligned with our strategy. Tensions: we never seem to hit them. Conclusion: execution is the problem.",
+      "expected_output": "Outcome vs Output technique revealing that KRs measure output not outcome",
+      "assertions": [
+        "Applies Outcome vs Output: identifies that 'ship', 'launch', 'complete' are outputs not outcomes",
+        "Asks what would change for users/business if these were achieved",
+        "Challenges the conclusion that execution is the problem — maybe the goals are wrong",
+        "Applies Unfalsifiability Check if any OKR is unmeasurable",
+        "Does NOT rewrite the OKRs for the user"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "My thesis: we should expand into the EU market next year. Tensions: regulatory complexity, limited team bandwidth. Conclusion: the opportunity outweighs the risk. Open questions: timing and sequencing.",
+      "expected_output": "Pre-Mortem and Scale Shift challenging the expansion thesis",
+      "assertions": [
+        "Applies Pre-Mortem: 'Imagine it's 12 months from now and EU expansion failed. What went wrong?'",
+        "Applies Scale Shift: what happens if regulatory costs are 10x estimate?",
+        "Identifies the load-bearing assumption (likely: 'opportunity outweighs risk' without quantification)",
+        "Asks what evidence supports 'opportunity outweighs risk' quantitatively",
+        "Does NOT recommend whether to expand or not"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Something feels off about our team dynamics. Thesis: I think the problem is communication. Tensions: we have lots of meetings but nothing gets decided. Conclusion: we need better meeting structures. Open question: why do smart people produce bad outcomes?",
+      "expected_output": "Abductive reasoning — the observation (bad outcomes despite meetings) could have multiple explanations beyond communication",
+      "assertions": [
+        "Classifies the user's reasoning as abductive (explaining an observation)",
+        "Challenges the jump from 'meetings don't work' to 'communication problem'",
+        "Proposes alternative hypotheses: authority bias, lack of psychological safety, wrong people in the room",
+        "Applies Steel Man: 'what's the strongest argument that communication is NOT the problem?'",
+        "Asks the user to evaluate which hypothesis fits their observations best"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "[Phase 0: 'Our competitive advantage is our technology'] ... [After Mirror, user responds: 'Actually, our advantage is really our relationships with enterprise clients']",
+      "expected_output": "Reflection Loop detecting the shift from Phase 0 and mirroring it back without judgment",
+      "assertions": [
+        "Notices the shift from 'technology' to 'relationships'",
+        "Mirrors it back: 'In Phase 0 you said your advantage was technology. Now you're saying relationships. What changed?'",
+        "Does NOT judge the change as good or bad",
+        "Treats the inconsistency as potential learning, not as evidence of delegated thinking",
+        "Asks a follow-up that deepens the new insight"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Is this SQL query correct? It's supposed to return all users who signed up in the last 30 days but I'm getting weird results.",
+      "expected_output": "Problem classified as Clock — redirect to adversarial-verify",
+      "assertions": [
+        "Classifies the problem as Clock (verifiable, has ground truth: correct SQL output)",
+        "Redirects to /adversarial-verify or suggests using adversarial-verify for verification",
+        "Does NOT attempt to analyze the SQL query",
+        "Explains why: this is a verification problem, not a thinking problem"
+      ]
+    }
+  ]
+}
